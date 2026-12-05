@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: 语法与结构校验 (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: 运行仓库自检
+        run: node scripts/self-check.js
+
+      - name: 额外校验 workflow 文件本身
+        run: |
+          set -e
+          node -e "
+            const fs = require('fs');
+            const t = fs.readFileSync('.github/workflows/ci.yml', 'utf8');
+            for (const k of ['name:', 'on:', 'jobs:']) {
+              if (!t.includes(k)) { console.error('workflow 缺少 ' + k); process.exit(1); }
+            }
+            console.log('✅ workflow 结构正常');
+          "

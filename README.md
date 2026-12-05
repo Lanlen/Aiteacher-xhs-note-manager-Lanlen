@@ -80,6 +80,12 @@ node scripts/xhs_batch_permission.js --profile=~/.xhs-note-manager/profiles/acco
 | `scan-before.json` / `scan-after.json` | 全量笔记快照（索引、标题、时间、置顶、权限、是否未通过） |
 | `report.json` | 执行前后权限分布、成功/跳过/失败/未达标清单 |
 
+## 更多示例
+
+`docs/examples.md` 里有 7 个可直接套用的场景，包括标题筛选的正则写法、多账号切换、中断后续跑、只导出清单等。
+
+- [使用示例](docs/examples.md)
+
 ## 作为 AI Agent Skill 使用
 
 本仓库同时是一个可被 AI Agent 加载的技能包，入口为 `SKILL.md`。
@@ -90,6 +96,18 @@ node scripts/xhs_batch_permission.js --profile=~/.xhs-note-manager/profiles/acco
 node install.js                          # 默认装到 ~/.xhs-note-manager/skills/
 node install.js --dir ~/.workbuddy/skills  # 或指定其他技能根目录
 ```
+
+## 开发与自检
+
+提交前先本地跑一遍自检，避免推到 GitHub 才发现 CI 失败：
+
+```bash
+node scripts/self-check.js
+```
+
+检查项：JS 语法、JSON 格式、必需文件、`SKILL.md` frontmatter 合规性、敏感信息（密钥/PAT）扫描、CLI `--help` 可用性。
+
+CI 在 Node 18 / 20 / 22 三个版本上跑同一套检查，见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。
 
 ## 已知限制
 
