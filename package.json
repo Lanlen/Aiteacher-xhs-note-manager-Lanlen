@@ -1,0 +1,33 @@
+{
+  "name": "xhs-note-manager",
+  "version": "1.0.0",
+  "description": "小红书创作服务平台笔记批量权限管理：批量设为仅自己可见/公开，支持 dry-run 预览、分批续跑与全量核验",
+  "main": "scripts/xhs_batch_permission.js",
+  "bin": {
+    "xhs-note-manager": "scripts/xhs_batch_permission.js"
+  },
+  "scripts": {
+    "start": "node scripts/xhs_batch_permission.js --help",
+    "install-skill": "node install.js"
+  },
+  "keywords": [
+    "xiaohongshu",
+    "xhs",
+    "rednote",
+    "playwright",
+    "automation",
+    "skill"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  }
+}
